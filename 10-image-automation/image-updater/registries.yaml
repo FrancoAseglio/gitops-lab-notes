@@ -1,0 +1,14 @@
+# Images are named localhost:5001/..., but inside the cluster "localhost" is
+# the pod itself. This maps the name to the registry container (Lab 1).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-image-updater-config
+data:
+  registries.conf: |
+    registries:
+      - name: lab registry
+        prefix: localhost:5001
+        api_url: http://gitops-registry:5000
+        insecure: yes
+  log.level: debug

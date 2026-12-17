@@ -1,0 +1,20 @@
+# Watch the registry for new items-app tags within 1.x, and when one
+# appears, commit it to items-dev's kustomization.yaml in the deploy repo.
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: items-dev
+  namespace: argocd
+spec:
+  writeBackConfig:
+    method: git              # commit to Git, with Argo CD's own repo credentials
+    gitConfig:
+      branch: main
+      writeBackTarget: kustomization   # the images: field of the app's kustomization.yaml
+  applicationRefs:
+    - namePattern: items-dev
+      images:
+        - alias: app
+          imageName: localhost:5001/items-app:1.x   # newest tag matching 1.x
+          commonUpdateSettings:
+            updateStrategy: semver
