@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitOps Lab Notes — Interactive Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand">
+        <button id="homeBtn" type="button" class="brand__icon" aria-label="Return to quiz home" title="Return to quiz home">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.581 0c.436.037.871.1 1.299.186 1.679.383 3.121 1.213 4.382 2.365 1.161 1.06 1.917 2.372 2.335 3.881.089.321.216.56.586.624.205.035.238.245.239.43.003.646.002 1.294.002 1.94l-.002 1.21c-.001.356-.116.479-.466.474-.211-.003-.293.119-.344.291-.146.489-.33.966-.552 1.426-.818 1.682-2.084 2.938-3.688 3.87-.077.045-.155.088-.233.131-.252.137-.258.146-.155.415.114.299.358.529.664.625.269.096.553.134.827.21a.672.672 0 0 1 .236.094c-.066.082-.156.067-.231.082-.36.073-.713.184-1.086.17a1.275 1.275 0 0 1-.438-.064c-.114-.045-.152-.006-.176.109a5.354 5.354 0 0 0-.084.92c-.015.617-.071 1.23-.112 1.844-.042.598-.018.651.558.842.281.094.563.187.842.286.069.024.15.038.192.117-.04.057-.098.035-.146.035-.493.003-.985.005-1.478.001-.524-.005-.806-.282-.845-.803-.055-.762-.12-1.524-.182-2.286a.947.947 0 0 0-.026-.12c-.079.455-.065.879-.084 1.298-.023.528-.008 1.057-.007 1.584 0 .27.086.388.335.483.359.135.711.295 1.114.262.141-.012.276.062.402.129.032.017.073.033.069.073-.004.043-.049.047-.084.045-.657-.019-1.317.065-1.972-.028-.323-.046-.533-.236-.631-.552-.094-.303-.114-.617-.137-.93-.046-.626-.078-1.253-.116-1.88a.222.222 0 0 0-.061-.171.282.282 0 0 0-.031.193c-.002.956-.002 1.911-.001 2.866 0 .388.123.575.494.708.481.172.976.298 1.47.423.11.028.225.047.242.192h-1.852c-.051-.01-.103-.022-.155-.03-.701-.1-1.001-.372-1.143-1.042l-.067-.331-.226-1.103c-.069.12-.118.25-.144.386-.083.399-.151.802-.243 1.2-.113.493-.444.763-.932.857l-.33.063H8.558c.057-.171.216-.185.355-.221.476-.127.96-.223 1.417-.409a.603.603 0 0 0 .397-.521c.058-.435.002-.865-.013-1.296a1.528 1.528 0 0 0-.078-.315.405.405 0 0 0-.071.207c-.026.296-.049.591-.075.886-.038.432-.273.716-.679.81a1.702 1.702 0 0 1-.37.045c-.557.003-1.115-.001-1.673-.005-.048 0-.109.019-.148-.065.178-.103.377-.168.582-.187a5.67 5.67 0 0 0 .939-.193c.42-.114.522-.249.512-.687-.023-.931-.091-1.86-.069-2.791.004-.184.001-.368.001-.551a2.387 2.387 0 0 0-.05.385 40.299 40.299 0 0 1-.186 2.623c-.052.513-.296.748-.804.805-.446.051-.889.002-1.332-.02-.108-.006-.234.012-.339-.064.043-.066.106-.07.16-.087.362-.115.725-.224 1.086-.344.246-.081.35-.235.355-.492a2.241 2.241 0 0 0-.003-.232 45.315 45.315 0 0 1-.105-2.149 5.487 5.487 0 0 0-.035-.478c-.024-.188-.131-.287-.295-.258-.505.092-.99-.006-1.473-.139-.059-.016-.134-.007-.178-.088a.986.986 0 0 1 .285-.09c.255-.052.507-.121.753-.208.312-.112.564-.347.695-.651.089-.203.056-.317-.112-.398-1.418-.683-2.512-1.73-3.391-3.017a8.152 8.152 0 0 1-1.123-2.447c-.067-.246-.156-.3-.383-.26-.306.053-.401.006-.535-.273v-3.49c.144-.303.205-.341.534-.329.235.01.247-.004.309-.242.396-1.508 1.082-2.861 2.171-3.988C6.9 1.42 8.523.631 10.34.203c.456-.108.922-.15 1.387-.203h.854Zm7.974 8.948a7.34 7.34 0 0 0-.048-.938 8.353 8.353 0 0 0-.099-.65c-.598-2.964-2.344-5.02-5.051-6.268-1.553-.715-3.21-.835-4.878-.511-3.248.633-5.396 2.583-6.539 5.652-.436 1.173-.495 2.406-.37 3.65.087.935.339 1.846.745 2.694.585 1.213 1.444 2.207 2.477 3.058.343.286.719.528 1.121.719.235.111.247.105.245-.146.006-.16.003-.32-.009-.48-.125-1.02-.142-2.045-.169-3.069a.392.392 0 0 0-.184-.353c-.385-.268-.713-.592-.921-1.019-.474-.97-.372-2.361.813-3.215.136-.097.217-.19.198-.373a1.724 1.724 0 0 1 .031-.442c.177-1.187.748-2.138 1.722-2.84.68-.492 1.442-.772 2.286-.782.483-.007.953.11 1.414.244 1.609.467 2.846 2.07 2.845 3.697a.64.64 0 0 0 .268.565c.463.371.821.83.943 1.426.22 1.077-.083 1.982-.979 2.634-.266.194-.347.406-.333.698.002.047 0 .095-.002.142l-.062 1.439c-.025.586-.138 1.165-.117 1.754.008.223.006.226.201.128a7.46 7.46 0 0 0 2.393-1.903c1.32-1.577 2.074-3.372 2.059-5.511ZM9.117 12.102c1.489.021 2.443-1.578 1.716-2.879a1.937 1.937 0 0 0-1.699-.991c-1.094-.004-1.954.822-1.958 1.881-.005 1.148.813 1.985 1.941 1.989Zm5.794 0c1.101.002 1.935-.823 1.935-1.917 0-1.091-.846-1.949-1.92-1.947-1.064.003-1.94.866-1.943 1.915-.003 1.105.831 1.948 1.928 1.949Zm-1.472 1.937c-.208.128-.407.277-.63.384-.536.257-1.063.257-1.579-.048-.158-.094-.308-.201-.464-.298-.047-.028-.092-.103-.15-.062-.044.03-.01.1-.001.151.037.179.064.362.082.544.027.565.293.992.742 1.31a.984.984 0 0 0 .791.186c.565-.119 1.025-.614 1.124-1.218.043-.266.005-.544.109-.803a.133.133 0 0 0-.024-.146Zm-8.78-4.92c-.012-1.102.143-2.055.54-2.961.633-1.443 1.642-2.553 2.98-3.374a.378.378 0 0 1 .459.067c.06.06.036.118.01.178a1.09 1.09 0 0 1-.48.51c-1.079.639-1.829 1.571-2.357 2.688a6.325 6.325 0 0 0-.618 2.986c.055 1.309.439 2.516 1.213 3.588.088.104.148.23.173.365.01.08.059.168-.031.228a.312.312 0 0 1-.288.041.502.502 0 0 1-.234-.185c-.72-.979-1.193-2.056-1.331-3.273-.036-.326-.004-.653-.036-.858ZM8.94 2.34a.373.373 0 0 1 .378-.382c.211.001.409.226.416.473.004.138-.309.39-.476.386-.189-.005-.318-.2-.318-.477Zm-.465 7.48a.609.609 0 0 1 .586-.631c.38-.003.671.271.675.633.004.356-.27.622-.639.621-.38-.002-.621-.241-.622-.623Zm6.496.623c-.381-.002-.625-.255-.621-.646a.635.635 0 0 1 .596-.613.656.656 0 0 1 .669.643c.001.354-.275.618-.644.616Z"/></svg>
+        </button>
+        <span class="brand__name">gitops-lab-notes</span>
+        <span id="repoBadge" class="pill">loading…</span>
+      </div>
+
+      <div class="header-controls">
+        <button id="instantFeedbackBtn" type="button" class="toggle-btn" title="Toggle immediate explanation reveal after answering">
+          <span id="feedbackDot" class="status-dot"></span>
+          <span class="toggle-btn__label">Instant Check:</span>
+          <span id="feedbackLabel" class="toggle-btn__value">ON</span>
+        </button>
+        <div id="headerScoreBadge" class="score-badge hidden">
+          <span>Score:</span><strong id="liveScoreText">0/0</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <!-- 1. START SCREEN -->
+    <section id="startScreen" class="animate-in">
+      <div class="window">
+        <div class="window__bar">
+          <div class="window__left">
+            <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+            <span class="window__title">bash — FrancoAseglio/gitops-lab-notes</span>
+          </div>
+          <span class="window__meta">~/labs/assessment</span>
+        </div>
+
+        <div class="window__body">
+          <div class="cmd-chip">$ argocd app sync knowledge-check</div>
+          <h1 class="start__title">GitOps Fundamentals &amp; Lab Assessment</h1>
+          <p class="start__lead">
+            Test your practical GitOps knowledge based on the twelve labs in this repo: Helm, Kustomize, Argo CD sync and drift, rollbacks, ApplicationSets, sealed secrets, image automation, canary releases and multi-cluster delivery.
+          </p>
+
+          <div class="format-grid">
+            <div class="format-card">
+              <div class="format-card__tag format-card__tag--accent">01 / TRUE &amp; FALSE</div>
+              <div class="format-card__name">Core Facts</div>
+              <div class="format-card__desc">Quick statements to judge</div>
+            </div>
+            <div class="format-card">
+              <div class="format-card__tag format-card__tag--purple">02 / MULTIPLE CHOICE</div>
+              <div class="format-card__name">Runtime &amp; Flags</div>
+              <div class="format-card__desc">Keys 1–4 quick selection</div>
+            </div>
+            <div class="format-card">
+              <div class="format-card__tag format-card__tag--amber">03 / CONCEPT LINKING</div>
+              <div class="format-card__name">Pair &amp; Connect</div>
+              <div class="format-card__desc">Match fields, flags &amp; resources</div>
+            </div>
+            <div class="format-card">
+              <div class="format-card__tag format-card__tag--green">04 / CLI TERMINAL</div>
+              <div class="format-card__name">Command Prompt</div>
+              <div class="format-card__desc">Type real helm, kubectl and argocd commands</div>
+            </div>
+            <div class="format-card">
+              <div class="format-card__tag format-card__tag--teal">05 / FULL ARTIFACT</div>
+              <div class="format-card__name">Charts &amp; Manifests</div>
+              <div class="format-card__desc">Write complete files against a rubric</div>
+            </div>
+          </div>
+
+          <!-- Topic picker: filled by js/screens/start.js from the bundled question scripts. -->
+          <div class="picker">
+            <div class="picker__head">
+              <div id="syllabusTitle" class="picker__title">Syllabus Coverage</div>
+              <div class="picker__actions">
+                <button id="selectAllBtn" type="button" class="link-btn">All</button>
+                <button id="selectNoneBtn" type="button" class="link-btn link-btn--muted">None</button>
+              </div>
+            </div>
+            <fieldset class="difficulty-picker">
+              <legend>Question difficulty</legend>
+              <div id="difficultyList" class="difficulty-picker__list"></div>
+              <div class="difficulty-picker__actions">
+                <button id="selectAllDifficultiesBtn" type="button" class="link-btn">All</button>
+                <button id="selectNoneDifficultiesBtn" type="button" class="link-btn link-btn--muted">None</button>
+              </div>
+            </fieldset>
+            <div id="moduleList" class="pipeline" role="group" aria-label="Topics to include"></div>
+
+            <div id="problemsBanner" class="alert alert--warn hidden">
+              <strong>Some questions were skipped because of data errors:</strong>
+              <ul id="problemsList"></ul>
+            </div>
+            <div id="loadError" class="alert alert--error hidden"></div>
+          </div>
+
+          <div class="start__actions">
+            <button id="startQuizBtn" type="button" class="btn btn--primary btn--lg">
+              <span id="startQuizBtnLabel">Start Lab Assessment</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button id="openStudyBtn" type="button" class="btn btn--ghost btn--lg">Browse Question Index</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study mode: a searchable question index with answers revealed on demand. -->
+    <section id="studyScreen" class="hidden animate-in">
+      <div class="window">
+        <div class="window__bar">
+          <div class="window__left">
+            <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+            <span class="window__title">question-index.md</span>
+          </div>
+          <span class="window__meta">study mode</span>
+        </div>
+        <div class="window__body">
+          <div class="study__heading">
+            <div>
+              <h1 class="start__title">Question Index &amp; Study Mode</h1>
+              <p class="start__lead">Browse questions by topic or knowledge type. Answers and explanations stay hidden until you open them.</p>
+            </div>
+            <button id="studyBackBtn" type="button" class="btn btn--ghost">← Back to Quiz</button>
+          </div>
+          <div class="study__filters">
+            <label class="study__filter">
+              <span>Search questions and answers</span>
+              <input id="studySearch" type="search" placeholder="Search GitOps concepts, commands, manifests…" autocomplete="off">
+            </label>
+            <label class="study__filter">
+              <span>Module</span>
+              <select id="studyModuleFilter"></select>
+            </label>
+            <label class="study__filter">
+              <span>Knowledge type</span>
+              <select id="studyAreaFilter"></select>
+            </label>
+          </div>
+          <p id="studyResultCount" class="study__count" aria-live="polite"></p>
+          <p id="studyEmptyState" class="study__empty hidden">No questions match those filters.</p>
+          <div id="studyList" class="study__list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUESTION SCREEN -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-meta">
+        <div class="quiz-meta__row">
+          <div class="quiz-meta__group">
+            <span id="questionCounter" class="quiz-meta__counter">Question 1 of 1</span>
+            <span class="quiz-meta__sep">•</span>
+            <span id="questionDifficulty" class="tag tag--easy">Easy</span>
+          </div>
+          <div class="quiz-meta__group">
+            <span id="questionCategory" class="tag"></span>
+            <span id="questionAssessmentBadge" class="tag tag--assessment"></span>
+            <span id="questionTypeBadge" class="tag tag--type"></span>
+          </div>
+        </div>
+        <div class="progress"><div id="progressBar" class="progress__bar" style="width: 0%"></div></div>
+      </div>
+
+      <div id="questionCard" class="window animate-in">
+        <div class="window__bar window__bar--sm">
+          <div class="window__left">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span id="terminalTabTitle" class="window__title"></span>
+          </div>
+          <button id="hintToggleBtn" type="button" class="hint-toggle hidden">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+            <span>Show Hint</span>
+          </button>
+        </div>
+
+        <div class="question">
+          <h2 id="questionPrompt" class="question__prompt"></h2>
+          <div id="codeContextBlock" class="code-context hidden"><pre id="codeContextContent"></pre></div>
+          <div id="hintBanner" class="hint-banner hidden"><b>[HINT]</b><span id="hintText"></span></div>
+
+          <div id="answerContainer" class="answer-area"></div>
+
+          <div id="feedbackBox" class="feedback hidden">
+            <div class="feedback__row">
+              <div id="feedbackIcon" class="feedback__icon"></div>
+              <div class="feedback__body">
+                <div id="feedbackTitle" class="feedback__title"></div>
+                <p id="feedbackExplanation" class="feedback__text"></p>
+                <div id="correctAnswerReveal" class="feedback__reveal hidden"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-footer">
+          <button id="prevBtn" type="button" class="btn btn--ghost">← Previous</button>
+          <div class="question-footer__right">
+            <button id="checkAnswerBtn" type="button" class="btn btn--primary">Check Answer</button>
+            <button id="nextBtn" type="button" class="btn btn--success hidden">
+              <span id="nextBtnText">Next Question</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULTS SCREEN -->
+    <section id="resultsScreen" class="hidden animate-in">
+      <div class="window">
+        <div class="window__bar">
+          <div class="window__left">
+            <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+            <span class="window__title">assessment_report.json</span>
+          </div>
+          <span class="window__meta window__meta--ok">EXIT CODE: 0</span>
+        </div>
+
+        <div class="window__body">
+          <div class="results__hero">
+            <div>
+              <div id="rankBadge" class="rank-badge"></div>
+              <h2 class="results__title">Assessment Complete</h2>
+              <p id="resultSummaryText" class="results__text"></p>
+            </div>
+            <div class="score-box">
+              <div class="score-box__cell">
+                <div id="finalPercent" class="score-box__value">0%</div>
+                <div class="score-box__label">ACCURACY</div>
+              </div>
+              <div class="score-box__divider"></div>
+              <div class="score-box__cell">
+                <div id="finalFraction" class="score-box__value score-box__value--plain">0/0</div>
+                <div class="score-box__label">PASSED</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="results__section">
+            <h3 class="results__label">Performance by Knowledge Type</h3>
+            <div id="assessmentBreakdownGrid" class="breakdown-grid"></div>
+          </div>
+
+          <div id="artifactAuthoringSection" class="results__section hidden">
+            <h3 class="results__label">Full-Artifact Authoring</h3>
+            <div id="artifactAuthoringGrid" class="breakdown-grid"></div>
+          </div>
+
+          <div class="results__section">
+            <h3 class="results__label">Performance by Lab Topic</h3>
+            <div id="categoryBreakdownGrid" class="breakdown-grid"></div>
+          </div>
+
+          <div class="results__actions">
+            <button id="retakeAllBtn" type="button" class="btn btn--primary">↻ Retake Full Quiz</button>
+            <button id="menuBtn" type="button" class="btn btn--ghost">☰ Choose Topics</button>
+            <button id="retryMissedBtn" type="button" class="btn btn--warn hidden"><span>⚡ Retry Missed Only (<span id="missedCountBadge">0</span>)</span></button>
+          </div>
+
+          <div class="review">
+            <div class="review__head">
+              <h3 id="reviewSectionTitle" class="review__title">Question Review &amp; Lab Notes</h3>
+              <button id="toggleReviewFilterBtn" type="button" class="link-btn">Show All Questions</button>
+            </div>
+            <div id="reviewList" class="review__list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Based on <a href="https://github.com/FrancoAseglio/gitops-lab-notes" target="_blank" rel="noopener">FrancoAseglio/gitops-lab-notes</a> • Built for hands-on GitOps learners
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/data/validate.js"></script>
+  <script src="js/data/build.js"></script>
+  <script src="js/data/loader.js"></script>
+  <script src="js/answers/format.js"></script>
+  <script src="js/answers/shared.js"></script>
+  <script src="js/answers/true-false.js"></script>
+  <script src="js/answers/multiple-choice.js"></script>
+  <script src="js/answers/match.js"></script>
+  <script src="js/answers/command.js"></script>
+  <script src="js/answers/artifact.js"></script>
+  <script src="js/answers/index.js"></script>
+  <script src="js/screens/header.js"></script>
+  <script src="js/screens/feedback.js"></script>
+  <script src="js/screens/results.js"></script>
+  <script src="js/screens/start.js"></script>
+  <script src="js/screens/study.js"></script>
+  <script src="js/screens/quiz.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/questions/00-fundamentals.js"></script>
+  <script src="js/questions/01-local-platform.js"></script>
+  <script src="js/questions/02-helm-chart.js"></script>
+  <script src="js/questions/03-helm-advanced.js"></script>
+  <script src="js/questions/04-kustomize.js"></script>
+  <script src="js/questions/05-argocd-install.js"></script>
+  <script src="js/questions/06-sync-and-drift.js"></script>
+  <script src="js/questions/07-rollbacks-history.js"></script>
+  <script src="js/questions/08-app-of-apps.js"></script>
+  <script src="js/questions/09-secrets-in-git.js"></script>
+  <script src="js/questions/10-image-automation.js"></script>
+  <script src="js/questions/11-progressive-delivery.js"></script>
+  <script src="js/questions/12-multi-cluster.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
