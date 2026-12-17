@@ -1,0 +1,35 @@
+# prod: three pods, more memory, a bigger volume, and the version staging
+# already ran.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: items-prod
+resources:
+  - ../../base
+  - namespace.yaml
+
+labels:
+  - pairs:
+      env: prod
+    includeSelectors: false
+    includeTemplates: true    # also on the pods
+
+replicas:
+  - name: items
+    count: 3
+
+images:
+  - name: localhost:5001/items-app
+    newTag: "1.0"
+
+patches:
+  # A strategic merge patch: a partial Deployment, merged by name.
+  - path: app-resources.yaml
+  # A JSON patch: an exact operation at an exact path.
+  - target:
+      kind: StatefulSet
+      name: items-mongodb
+    patch: |-
+      - op: replace
+        path: /spec/volumeClaimTemplates/0/spec/resources/requests/storage
+        value: 5Gi

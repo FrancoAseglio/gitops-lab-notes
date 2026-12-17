@@ -1,0 +1,24 @@
+# dev: the newest version, one pod, its own database name.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: items-dev
+resources:
+  - ../../base
+  - namespace.yaml
+
+labels:
+  - pairs:
+      env: dev
+    includeSelectors: false
+    includeTemplates: true    # also on the pods
+
+configMapGenerator:
+  - name: items-config
+    behavior: merge          # change one key of the base's ConfigMap
+    literals:
+      - MONGO_DB=devdb
+
+images:
+  - name: localhost:5001/items-app
+    newTag: "1.1"

@@ -1,0 +1,22 @@
+# staging: what goes to prod next. Two pods, like prod's smallest size.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: items-staging
+resources:
+  - ../../base
+  - namespace.yaml
+
+labels:
+  - pairs:
+      env: staging
+    includeSelectors: false
+    includeTemplates: true    # also on the pods
+
+replicas:
+  - name: items
+    count: 2
+
+images:
+  - name: localhost:5001/items-app
+    newTag: "1.1"
