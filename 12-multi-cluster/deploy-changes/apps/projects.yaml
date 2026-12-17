@@ -1,0 +1,35 @@
+# Projects: who may deploy what, where. Applications name their project.
+#
+# default: dev and staging. Anything from anywhere, but only to the cluster
+# Argo CD runs in. (Argo CD creates this project; from now on Git owns it.)
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: default
+  namespace: argocd
+spec:
+  sourceRepos: ["*"]
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"
+---
+# prod: only the deploy repo, only the prod cluster, only items-prod, and
+# no cluster-wide objects except the namespace itself.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: prod
+  namespace: argocd
+spec:
+  description: Production. Changes arrive through reviewed pull requests.
+  sourceRepos:
+    - http://gitops-gitea:3000/gitops/deploy.git
+  destinations:
+    - server: https://gitops-prod-control-plane:6443
+      namespace: items-prod
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

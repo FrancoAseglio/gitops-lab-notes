@@ -1,0 +1,9 @@
+# A local user for the lab. Real setups log in through SSO (Dex, OIDC) and
+# map groups to roles instead.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+data:
+  accounts.developer: login

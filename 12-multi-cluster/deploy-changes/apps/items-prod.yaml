@@ -1,0 +1,21 @@
+# Prod: its own Application, in the project "prod", deployed to the prod cluster.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: items-prod
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: prod
+  source:
+    repoURL: http://gitops-gitea:3000/gitops/deploy.git
+    targetRevision: main
+    path: items/overlays/prod
+  destination:
+    name: gitops-prod          # the cluster's name in its Argo CD Secret
+    namespace: items-prod
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true

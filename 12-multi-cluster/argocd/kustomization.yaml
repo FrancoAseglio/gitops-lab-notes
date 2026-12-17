@@ -1,0 +1,11 @@
+# Lab 5's Argo CD, plus a local account and its permissions.
+#   kubectl apply -k argocd --server-side --force-conflicts
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../05-argocd-install/argocd
+
+patches:
+  - path: accounts.yaml
+  - path: rbac.yaml

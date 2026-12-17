@@ -1,0 +1,17 @@
+# Who may do what in Argo CD.  p = permission, g = give a role to a user.
+#   p, <role>, <resource>, <action>, <project>/<object>, allow|deny
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+data:
+  policy.default: ""            # a user with no role can do nothing
+  policy.csv: |
+    # developer: look at everything, sync only outside prod.
+    p, role:developer, applications, get,  */*,       allow
+    p, role:developer, applications, sync, default/*, allow
+    p, role:developer, projects,     get,  *,         allow
+    p, role:developer, clusters,     get,  *,         allow
+    p, role:developer, logs,         get,  */*,       allow
+    g, developer, role:developer

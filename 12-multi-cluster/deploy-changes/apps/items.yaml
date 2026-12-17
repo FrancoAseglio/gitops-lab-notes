@@ -1,0 +1,38 @@
+# One Application per folder in items/overlays/, except prod (Lab 12): add a folder, get an app;
+# remove it, lose the app and everything it deployed.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: items
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: http://gitops-gitea:3000/gitops/deploy.git
+        revision: main
+        requeueAfterSeconds: 30    # check Git every 30s (default: 180s)
+        directories:
+          - path: items/overlays/*
+          - path: items/overlays/prod   # Lab 12: prod has its own cluster and Application
+            exclude: true
+  template:
+    metadata:
+      name: "items-{{ .path.basename }}"          # items-dev, items-staging, ...
+      finalizers:
+        # Deleting the Application deletes what it deployed.
+        - resources-finalizer.argocd.argoproj.io
+    spec:
+      project: default
+      source:
+        repoURL: http://gitops-gitea:3000/gitops/deploy.git
+        targetRevision: main
+        path: "{{ .path.path }}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "items-{{ .path.basename }}"
+      syncPolicy:
+        automated:
+          selfHeal: true
+          prune: true
