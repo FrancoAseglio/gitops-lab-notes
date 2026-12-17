@@ -1,0 +1,20 @@
+# Lab 5's Application, now synced automatically. Steps 2 and 3 switch on
+# selfHeal and prune: edit this file and apply it again.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: items-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://gitops-gitea:3000/gitops/deploy.git
+    targetRevision: main
+    path: items/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: items-dev
+  syncPolicy:
+    automated:
+      selfHeal: true    # Step 2: undo changes made in the cluster
+      prune: true       # Step 3: delete objects that left Git

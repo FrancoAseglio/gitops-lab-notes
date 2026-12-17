@@ -1,0 +1,25 @@
+# Lab 6: a PostSync hook. Argo CD runs it after every sync, once all the
+# other objects are healthy, and marks the sync failed if it fails.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: items-smoke-test
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    # Delete the previous run when the next one starts: its logs stay readable.
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: smoke-test
+          image: alpine:3.25
+          command:
+            - sh
+            - -ec
+            - |
+              wget -qO- http://items/healthz; echo
+              wget -qO- http://items/version; echo
+              wget -qO- http://items/items | grep -q '^\[' && echo "items: ok"
