@@ -1,0 +1,14 @@
+# The deploy repo is its own Git repository (Lab 1, Step 4)
+deploy-repo/
+
+# Helm: dependency archives (helm dependency build recreates them from Chart.lock)
+*.tgz
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

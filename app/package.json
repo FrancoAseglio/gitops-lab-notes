@@ -1,0 +1,16 @@
+{
+  "name": "docker-lab-app",
+  "version": "1.0.0",
+  "description": "Simple Express API with MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^9.13.4",
+    "morgan": "^1.10.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0"
+  }
+}
