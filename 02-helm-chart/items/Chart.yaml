@@ -1,0 +1,8 @@
+apiVersion: v2
+name: items
+description: The items API (Node.js) and its MongoDB, for the GitOps labs.
+type: application
+# The chart's own version: bump it when the chart changes.
+version: 0.1.0
+# The app's version: the default image tag (values.yaml image.tag overrides it).
+appVersion: "1.0"

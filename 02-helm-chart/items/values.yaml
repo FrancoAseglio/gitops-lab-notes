@@ -1,0 +1,31 @@
+# Default values for the items chart. Override them with -f my-values.yaml
+# or --set key=value; "helm show values" prints this file.
+
+replicaCount: 1
+
+image:
+  repository: localhost:5001/items-app
+  # Empty: use the chart's appVersion (Chart.yaml).
+  tag: ""
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Settings the app reads from its environment (app/config/db.js).
+app:
+  database: testdb
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+
+# A single MongoDB pod, for the lab. Lab 3 moves it into a subchart.
+mongodb:
+  enabled: true
+  image: mongo:8.0
+  storage: 1Gi

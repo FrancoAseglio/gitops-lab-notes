@@ -1,0 +1,6 @@
+# Lab 2, Step 5: this release's settings, in a file instead of --set flags.
+# Only what differs from the chart's values.yaml.
+replicaCount: 2
+
+image:
+  tag: "1.1"
