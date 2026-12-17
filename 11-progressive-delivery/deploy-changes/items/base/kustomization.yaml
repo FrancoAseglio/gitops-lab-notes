@@ -1,0 +1,39 @@
+# The app as plain YAML: what every environment has in common.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - mongodb.yaml
+  - smoke-test.yaml      # Lab 6: a PostSync hook
+
+# Added to every object (and, by default, to selectors: keep it to labels
+# that never change).
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: items
+    includeSelectors: false
+    includeTemplates: true    # also on the pods
+
+# Generates the ConfigMap "items-config-<hash of its content>", and rewrites
+# every reference to "items-config" to that name.
+configMapGenerator:
+  - name: items-config
+    literals:
+      - MONGO_HOST=items-mongodb
+      - MONGO_PORT=27017
+      - MONGO_DB=testdb
+
+# Lab 11: keep old generated ConfigMaps. Pods of an older version still
+# point at them: a canary that is aborted scales the old version back up,
+# and those pods must find their ConfigMap. Argo CD does not prune them,
+# and does not count them as out of sync.
+generatorOptions:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+
+images:
+  - name: localhost:5001/items-app
+    newTag: "1.0"

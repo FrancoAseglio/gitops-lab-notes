@@ -1,0 +1,27 @@
+# Argo Rollouts: the pods of the Deployment "items", released step by step.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: items-rollout
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: items
+  workloadRef:               # the pod template comes from the Deployment
+    apiVersion: apps/v1
+    kind: Deployment
+    name: items
+  # A canary whose pods do not become ready within 60s is aborted, and
+  # the stable version keeps all the traffic.
+  progressDeadlineSeconds: 60
+  progressDeadlineAbort: true
+  strategy:
+    canary:
+      steps:
+        - setWeight: 25      # 1 pod of 4 runs the new version
+        - pause: {}          # wait for a person: kubectl argo rollouts promote
+        - setWeight: 50
+        - pause: {duration: 30s}
+        - setWeight: 75
+        - pause: {duration: 30s}
