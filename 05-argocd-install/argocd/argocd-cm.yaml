@@ -1,0 +1,11 @@
+# Merged into the ConfigMap that ships with Argo CD.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+data:
+  # How often Argo CD checks Git for new commits. The default is 120s (plus
+  # up to 60s of jitter); 30s keeps the labs quick. In production, a webhook
+  # from the Git server makes it immediate instead.
+  timeout.reconciliation: 30s
+  timeout.reconciliation.jitter: 0s

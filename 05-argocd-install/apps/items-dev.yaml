@@ -1,0 +1,17 @@
+# An Argo CD Application: "make the cluster look like this folder of that repo".
+# No syncPolicy: Argo CD only reports differences, you decide when to sync
+# (Lab 6 turns on automatic sync).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: items-dev
+  namespace: argocd           # Applications live in Argo CD's namespace
+spec:
+  project: default
+  source:
+    repoURL: http://gitops-gitea:3000/gitops/deploy.git
+    targetRevision: main
+    path: items/overlays/dev  # a kustomization.yaml: Argo CD runs kustomize build
+  destination:
+    server: https://kubernetes.default.svc   # the cluster Argo CD runs in
+    namespace: items-dev
