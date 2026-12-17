@@ -1,0 +1,24 @@
+# Run by "helm test": a pod that calls the app through its Service and fails
+# if the app is not healthy or not the version this release asked for.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "items.fullname" . }}-test-api
+  labels:
+    {{- include "items.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  restartPolicy: Never
+  containers:
+    - name: test
+      image: alpine:3.25
+      command:
+        - sh
+        - -ec
+        - |
+          base=http://{{ include "items.fullname" . }}:{{ .Values.service.port }}
+          wget -qO- $base/healthz
+          echo
+          wget -qO- $base/version | grep '"version":"{{ .Values.image.tag | default .Chart.AppVersion }}"'

@@ -1,0 +1,35 @@
+# Default values for the items chart. Override them with -f my-values.yaml
+# or --set key=value; "helm show values" prints this file.
+
+replicaCount: 1
+
+image:
+  repository: localhost:5001/items-app
+  # Empty: use the chart's appVersion (Chart.yaml).
+  tag: ""
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Settings the app reads from its environment (app/config/db.js).
+app:
+  database: testdb
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+
+# Values for the mongodb subchart: everything under "mongodb:" is passed to
+# it as its own .Values. "enabled" is read by the condition in Chart.yaml.
+mongodb:
+  enabled: true
+  storage: 1Gi
+
+# The post-install / post-upgrade Job (templates/migrate-job.yaml).
+migration:
+  image: mongo:8.0

@@ -1,0 +1,4 @@
+# Files "helm package" leaves out of the chart archive.
+.DS_Store
+*.bak
+README.md

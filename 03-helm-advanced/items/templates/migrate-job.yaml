@@ -1,0 +1,31 @@
+# A Helm hook: not part of the release's objects, but run at a moment of its
+# life. This one runs after every install and upgrade, once MongoDB is ready,
+# and makes sure the collection has the index the app expects.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "items.fullname" . }}-migrate
+  labels:
+    {{- include "items.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "0"
+    # Delete the previous run's Job before creating the new one; keep the
+    # last one, so its logs can be read.
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: {{ .Values.migration.image }}
+          command:
+            - mongosh
+            - --quiet
+            - mongodb://{{ .Release.Name }}-mongodb:27017/{{ .Values.app.database }}
+            - --eval
+            - |
+              const name = db.items.createIndex({ name: 1 });
+              print("index " + name + " on " + db.getName() + ".items: ok");

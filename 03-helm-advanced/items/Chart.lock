@@ -1,0 +1,6 @@
+dependencies:
+- name: mongodb
+  repository: file://../mongodb
+  version: 0.1.0
+digest: sha256:bff1a08c0511bf287c1a887f6ae5a1b5747d835b7d7e0975a1f909c365d7cb4b
+generated: "2026-12-11T14:11:44.974816+01:00"

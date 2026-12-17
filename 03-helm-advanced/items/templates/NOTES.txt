@@ -1,0 +1,11 @@
+{{ include "items.fullname" . }} {{ .Values.image.tag | default .Chart.AppVersion }} is installed in namespace {{ .Release.Namespace }}.
+
+Reach it from your Mac:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "items.fullname" . }} 8080:{{ .Values.service.port }}
+  curl -s localhost:8080/version
+
+Check it: helm test {{ .Release.Name }} -n {{ .Release.Namespace }} --logs
+{{- if not .Values.mongodb.enabled }}
+
+WARNING: mongodb.enabled is false. The app needs a MongoDB at {{ .Release.Name }}-mongodb:27017.
+{{- end }}

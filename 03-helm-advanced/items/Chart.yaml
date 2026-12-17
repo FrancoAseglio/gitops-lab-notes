@@ -1,0 +1,14 @@
+apiVersion: v2
+name: items
+description: The items API (Node.js) and its MongoDB, for the GitOps labs.
+type: application
+version: 0.2.0
+appVersion: "1.0"
+# MongoDB now comes from its own chart. "file://" points to a chart folder
+# next to this one; a real dependency would name a chart repository (https://
+# or oci://). "helm dependency update" copies it into charts/.
+dependencies:
+  - name: mongodb
+    version: 0.1.0
+    repository: file://../mongodb
+    condition: mongodb.enabled
