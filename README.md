@@ -1,18 +1,16 @@
 # 🔁 GitOps Lab Notes
 
-Hands-on GitOps labs that run **entirely on your laptop**: no cloud
-account, no GitHub access needed by the cluster. You take the same Node.js +
-MongoDB app used in my Docker lab notes and stop deploying it with
-`kubectl`: you package it with **Helm** and **Kustomize**, let **Argo CD**
-keep the cluster in step with a Git repository, and build from there:
-drift and self-heal, rollbacks by `git revert`, ApplicationSets, **sealed
-secrets**, **image automation** from CI, **canary releases** with Argo
-Rollouts, and a separate **prod cluster** that changes only through a
-pull request.
+Hands-on GitOps labs that run **entirely on your laptop**:     
+no cloud account, no GitHub access needed by the cluster. 
 
-Everything runs on [kind](https://kind.sigs.k8s.io/), with a local image
-registry and a local Git server (Gitea), so every lab shows real output and
-you can break anything without consequences.
+You take the same Node.js + MongoDB app used in my Docker lab notes and stop deploying it with `kubectl`:     
+you package it with **Helm** and **Kustomize**, let **Argo CD** keep the cluster in step with a Git repository, and build from there:    
+drift and self-heal, rollbacks by `git revert`, ApplicationSets, **sealed secrets**, **image automation** from CI,     
+**canary releases** with Argo Rollouts, and a separate **prod cluster** that changes only through a pull request.
+
+Everything runs on [kind](https://kind.sigs.k8s.io/),     
+with a local image registry and a local Git server (Gitea),     
+so every lab shows real output and you can break anything without consequences.
 
 Notes from my own learning path. Not perfect, but hopefully useful. Issues and PRs welcome!
 
@@ -33,10 +31,9 @@ Notes from my own learning path. Not perfect, but hopefully useful. Issues and P
 | 11 | [`11-progressive-delivery`](11-progressive-delivery/) | Argo Rollouts: canary steps and pauses, promote, a canary that aborts itself, the pruned-ConfigMap trap |
 | 12 | [`12-multi-cluster`](12-multi-cluster/) | A second cluster for prod, cluster Secrets, projects, RBAC, promotion by pull request |
 
-Suggested order: follow the numbers. Labs 1 to 4 run tools by hand; from
-Lab 5 on, Argo CD deploys from the **deploy repo**, which each lab changes a
-little. Each README lists its **starting state**, and a **Bootstrap**
-section that rebuilds it if you start there.
+Suggested order: follow the numbers.     
+Labs 1 to 4 run tools by hand; from Lab 5 on, Argo CD deploys from the **deploy repo**, which each lab changes a little.     
+Each README lists its **starting state**, and a **Bootstrap** section that rebuilds it if you start there.
 
 Test yourself afterwards with the [interactive quiz](quiz/): open
 `quiz/index.html` in a browser.
@@ -45,28 +42,27 @@ Test yourself afterwards with the [interactive quiz](quiz/): open
 
 ```text
                           your Mac
-  ┌───────────────────────────────────────────────────────────────┐
-  │  docker push            git push                argocd / UI   │
-  │  localhost:5001         localhost:3300          localhost:8443│
-  └──────┬───────────────────────┬─────────────────────────┬──────┘
-         │                       │                         │ port-forward
-  ┌──────▼─────────┐   ┌─────────▼────────┐   ┌────────────▼───────────────┐
-  │ gitops-registry│   │ gitops-gitea     │   │ kind cluster "gitops"      │
-  │ registry:5000  │   │ gitea:3000       │   │  argocd ── pulls ──► Gitea │
-  │                │◄──┤ repo gitops/     │◄──┤  nodes  ── pull ───► reg. │
-  │                │   │      deploy      │   │  items-dev, items-staging  │
-  └────────────────┘   └──────────────────┘   └────────────┬───────────────┘
-                     Docker network "kind"                 │ deploys to (Lab 12)
-                                              ┌────────────▼───────────────┐
-                                              │ kind cluster "gitops-prod" │
-                                              │  items-prod                │
-                                              └────────────────────────────┘
+ ┌────────────────────────────────────────────────────────┐
+ │ docker push          git push            argocd / UI   │
+ │ localhost:5001       localhost:3300      ocalhost:8443 │
+ └──────┬────────────────────┬─────────────────────┬──────┘
+        │                    │                     │ port-forward
+ ┌──────▼────────┐   ┌───────▼────┐   ┌────────────▼────────────┐
+ │gitops-registry│   │gitops-gitea│   │kind cluster "gitops"    │
+ │registry:5000  │   │gitea:3000  │   │argocd ── pulls ──► Gitea│
+ └───────────────┘◄──┤repo gitops/│◄──┤nodes  ── pull ───► reg. │
+                     │    deploy  │   │items-dev, items-staging │
+                     └────────────┘   └────────┬────────────────┘
+                  Docker network "kind"        │ deploys to (Lab 12)
+                                      ┌────────▼─────────────────┐
+                                      │kind cluster "gitops-prod"│
+                                      │items-prod                │
+                                      └──────────────────────────┘
 ```
 
-All containers sit on the Docker network `kind` and reach each other by
-name: from the cluster, the registry is `gitops-registry:5000` and Gitea is
-`http://gitops-gitea:3000`. The node's containerd maps `localhost:5001` to
-the registry, so image names are the same on your Mac and in the cluster.
+All containers sit on the Docker network `kind` and reach each other by name:     
+from the cluster, the registry is `gitops-registry:5000` and Gitea is `http://gitops-gitea:3000`.     
+The node's containerd maps `localhost:5001` to the registry, so image names are the same on your Mac and in the cluster.
 
 The shared pieces live in [`lab-env/`](lab-env/):
 
@@ -131,8 +127,8 @@ kubectl argo rollouts version      # lab 11
 
 Every component is pinned (Argo CD v3.6.6, Argo CD Image Updater v1.5.1,
 Argo Rollouts v1.11.0, Sealed Secrets chart 2.22.0, Gitea 1.27.3,
-registry 3.1.4, Kubernetes 1.37 through kindest/node v1.37.0), so the
-labs show real output.
+registry 3.1.4, Kubernetes 1.37 through kindest/node v1.37.0),     
+so the labs show real output.
 
 ## Before you start
 
@@ -169,20 +165,20 @@ labs show real output.
 └── README.md
 ```
 
-Inside a lab, `deploy-changes/` mirrors the deploy repo's layout: a file at
-`deploy-changes/items/base/x.yaml` goes to `../deploy-repo/items/base/x.yaml`.
+Inside a lab, `deploy-changes/` mirrors the deploy repo's layout:     
+a file at `deploy-changes/items/base/x.yaml` goes to `../deploy-repo/items/base/x.yaml`.
 
-The app in `app/` is the one from the Docker lab notes, plus a `GET
-/version` endpoint that returns the `APP_VERSION` the image was built with:
+The app in `app/` is the one from the Docker lab notes,     
+plus a `GET /version` endpoint that returns the `APP_VERSION` the image was built with:    
 the tag says what you asked for, `/version` says what you got.
 
 ## Remove everything
 
-`lab-env/down.sh` deletes the clusters and the containers between
-sessions; `--volumes` also deletes the registry's images and the deploy
-repo in Gitea. Neither removes the images Docker keeps on your Mac. When
-you finish the series, or need the disk space back, this removes
-everything the labs created. Lab 1 builds it all again.
+`lab-env/down.sh` deletes the clusters and the containers between sessions;     
+`--volumes` also deletes the registry's images and the deploy repo in Gitea.     
+Neither removes the images Docker keeps on your Mac.     
+When you finish the series, or need the disk space back, this removes everything the labs created.     
+Lab 1 builds it all again.
 
 ```bash
 # both clusters, the registry and Gitea, with their volumes
@@ -213,9 +209,9 @@ Notes:
 - Everything else (Argo CD, MongoDB, Sealed Secrets, the canaries) ran
   inside the kind clusters, so it went with them.
 
-Check: `kind get clusters` shows no `gitops` or `gitops-prod`, and
-`docker ps -a --filter name=gitops` and `docker volume ls --filter name=gitops`
-show nothing.
+Check:     
+`kind get clusters` shows no `gitops` or `gitops-prod`,     
+and `docker ps -a --filter name=gitops` and `docker volume ls --filter name=gitops` show nothing.
 
 ## License
 

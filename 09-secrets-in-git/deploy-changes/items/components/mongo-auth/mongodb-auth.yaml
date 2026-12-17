@@ -1,0 +1,33 @@
+# MongoDB with a root user (from the Secret), and the init script mounted.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: items-mongodb
+spec:
+  template:
+    spec:
+      containers:
+        - name: mongodb
+          envFrom:
+            - configMapRef:
+                name: items-config            # MONGO_DB, for the init script
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              value: root
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: items-mongodb-auth
+                  key: root-password
+            - name: MONGO_APP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: items-mongodb-auth
+                  key: app-password
+          volumeMounts:
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: init
+          configMap:
+            name: items-mongodb-init

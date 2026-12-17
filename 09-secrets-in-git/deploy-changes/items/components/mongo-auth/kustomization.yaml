@@ -1,0 +1,37 @@
+# A Kustomize component: a reusable piece an overlay can switch on with
+# "components:". This one turns on MongoDB authentication. It expects a
+# SealedSecret "items-mongodb-auth" in the overlay, which makes the Secret
+# of the same name, with the keys root-password and app-password.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: mongodb-auth.yaml
+  - path: app-auth.yaml
+  # MongoDB is in sync wave -1 (Lab 6), and Argo CD waits for that wave
+  # before it applies wave 0. Everything MongoDB reads must be in wave -1
+  # too: the settings, the init script and the secret.
+  - target:
+      kind: ConfigMap
+      name: items-config
+    patch: |-
+      - op: add
+        path: /metadata/annotations/argocd.argoproj.io~1sync-wave
+        value: "-1"
+  - target:
+      kind: SealedSecret
+      name: items-mongodb-auth
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          argocd.argoproj.io/sync-wave: "-1"
+
+# The script MongoDB runs once, on an empty data folder.
+configMapGenerator:
+  - name: items-mongodb-init
+    files:
+      - create-app-user.js
+    options:
+      annotations:
+        argocd.argoproj.io/sync-wave: "-1"
